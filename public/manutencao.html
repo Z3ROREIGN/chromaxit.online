@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma Xit | Em manutenção</title>
+<link rel="icon" href="/assets/img/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Exo+2:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/manutencao.css">
+<link rel="stylesheet" href="/css/carregamento.css">
+<noscript><style>#loader{display:none}</style></noscript>
+</head>
+<body class="carregando">
+<div id="loader">
+  <div class="arte">
+    <img src="/assets/img/carregamento.webp" alt="Chroma Xit">
+    <div class="barra" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100">
+      <div id="fill"></div><span>CHROMA XIT</span>
+    </div>
+  </div>
+  <p>Carregando <b id="pct">0%</b></p>
+  <button type="button" id="pular">Pular ›</button>
+</div>
+
+<canvas id="faiscas" aria-hidden="true"></canvas>
+<header>
+  <a class="marca" href="#inicio"><img src="/assets/img/logo.webp" alt="">Chroma Xit</a>
+  <nav>
+    <a class="btn" href="#inicio">Início</a>
+    <a class="btn" href="#status">Status</a>
+  </nav>
+</header>
+<main>
+  <section id="inicio">
+    <div class="banner"><img src="/assets/img/banner.webp" alt="Banner Chroma Xit"></div>
+    <h1>Em manutenção</h1>
+    <p>Estamos preparando novidades. Volte em breve!</p>
+    <div class="acoes">
+      <button class="btn grande" id="atualizar">Atualizar página</button>
+      <a class="btn grande escuro" id="discord" href="https://discord.gg/HJfG6fqeTD" target="_blank" rel="noopener">Entrar no Discord</a>
+    </div>
+  </section>
+  <section id="status">
+    <img class="logo" src="/assets/img/logo.webp" alt="Logo CX">
+    <div>
+      <h2>Status do site</h2>
+      <p><i class="ponto"></i>Manutenção em andamento</p>
+      <div class="faixa" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+<footer>© <span id="ano"></span> Chroma Xit</footer>
+<script src="/js/carregamento.js"></script>
+<script src="/js/manutencao.js"></script>
+<script src="/js/faiscas.js"></script>
+</body>
+</html>
