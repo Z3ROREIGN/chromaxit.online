@@ -1,0 +1,21 @@
+.admin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;max-width:1300px;margin:auto;padding:24px}
+#menu{display:flex;flex-direction:column;gap:6px;align-self:start}
+#menu button,.act{background:#1b1b22;color:#ddd;border:1px solid #ffffff18;border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font:600 13px Inter,sans-serif}
+#menu button.active,#menu button:hover,.act:hover{border-color:#f5c34a;color:#f5c34a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.card{background:#15151b;border:1px solid #ffffff14;border-radius:16px;padding:18px}
+.card b{display:block;font:700 26px 'Space Grotesk',sans-serif;color:#f5c34a}
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px}
+.bars div{flex:1;background:#f5c34a;border-radius:6px 6px 0 0;min-height:4px}
+.bars+p{margin-top:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+th,td{padding:11px 10px;border-bottom:1px solid #ffffff12;text-align:left;white-space:nowrap}
+th{color:#999;font-size:11px;text-transform:uppercase}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar input,.bar select,.bar textarea{background:#101014;color:#fff;border:1px solid #ffffff22;border-radius:10px;padding:10px 12px;min-width:200px}
+.paid,.active-s{color:#52d68a}.pending{color:#f5c34a}.failed,.revoked,.expired{color:#ff6b6b}
+@media(max-width:760px){.admin{grid-template-columns:1fr;padding:14px}#menu{flex-direction:row;overflow-x:auto}#menu button{white-space:nowrap}}
+.key{margin-bottom:14px}.key code{display:block;margin:10px 0;word-break:break-all;color:#ddd}
+.meter{height:8px;background:#ffffff14;border-radius:9px;margin:8px 0;overflow:hidden}.meter i{display:block;height:100%;background:#f5c34a}
+#menu a.act{text-decoration:none}

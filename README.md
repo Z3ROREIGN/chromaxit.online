@@ -5,7 +5,7 @@ Projeto preparado para Vercel (frontend estático + funções Node.js), PostgreS
 ## O que está incluído
 
 - Loja responsiva inspirada nas referências enviadas, com V1/V2 e planos de 1, 7, 30 dias e vitalício.
-- Valores iniciais conforme `config.py` e imagens: V1 R$ 5/15/30/60; V2 R$ 10/30/60/120. Os preços ficam centralizados em `lib/core.js`.
+- Valores iniciais conforme `config.py` e imagens: V1 R$ 5/15/30/60; V2 R$ 10/30/60/120. Os preços ficam centralizados em `core.js`.
 - OAuth2 Discord (identify), sessão assinada em cookie HttpOnly/Secure/SameSite.
 - Checagem de cargo administrativo diretamente na API do Discord, no servidor `1583537560565579899` e cargo `1583538162653855844`.
 - Checkout MisticPay, PIX copia-e-cola/QR, consulta de pagamento e webhook com caminho secreto.
@@ -15,7 +15,7 @@ Projeto preparado para Vercel (frontend estático + funções Node.js), PostgreS
 
 ## Modo manutenção
 
-Defina `MAINTENANCE=1` nas variáveis da Vercel e faça um redeploy: a loja passa a redirecionar para `/manutencao` e novas compras são bloqueadas. Volte para `0` (ou apague) e faça outro redeploy para reabrir. O link do Discord da página de manutenção fica em `public/manutencao.html` e `public/js/manutencao.js`; o tempo da barra, em `TEMPO_CARREGAMENTO` (`public/js/carregamento.js`).
+Defina `MAINTENANCE=1` nas variáveis da Vercel e faça um redeploy: a loja passa a redirecionar para `/manutencao` e novas compras são bloqueadas. Volte para `0` (ou apague) e faça outro redeploy para reabrir. O link do Discord da página de manutenção fica em `./manutencao.html` e `./manutencao.js`; o tempo da barra, em `TEMPO_CARREGAMENTO` (`./carregamento.js`).
 
 ## Painel administrativo (`/admin`)
 
