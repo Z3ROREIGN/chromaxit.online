@@ -15,7 +15,7 @@ Projeto preparado para Vercel (frontend estático + funções Node.js), PostgreS
 
 ## Modo manutenção
 
-Defina `MAINTENANCE=1` nas variáveis da Vercel e faça um redeploy: a loja passa a redirecionar para `/manutencao` e novas compras são bloqueadas. Volte para `0` (ou apague) e faça outro redeploy para reabrir. O link do Discord da página de manutenção fica em `./manutencao.html` e `./manutencao.js`; o tempo da barra, em `TEMPO_CARREGAMENTO` (`./carregamento.js`).
+Defina `MAINTENANCE=1` nas variáveis da Vercel e faça um redeploy: a loja passa a redirecionar para `/manutencao` e novas compras são bloqueadas. Volte para `0` (ou apague) e faça outro redeploy para reabrir. O link do Discord da página de manutenção fica em `manutencao.html` e `manutencao.js`; o tempo da barra, em `TEMPO_CARREGAMENTO` (`carregamento.js`).
 
 ## Painel administrativo (`/admin`)
 
@@ -82,3 +82,9 @@ npx vercel@latest dev
 ```
 
 Configure o banco e rode `schema.sql` antes de testar. Para OAuth local, use a URL de callback que estiver configurada no Discord e em `DISCORD_REDIRECT_URI`.
+
+## Endpoint para aplicativo Android (Chroma Xit)
+
+O endpoint `POST /api/license/validate` valida chaves da tabela `licenses`, faz o primeiro vínculo do HWID e recusa uso em outro dispositivo. Aceita `{"key":"...","hwid":"..."}` e, por compatibilidade de nomes, `{"licenseKey":"...","deviceId":"..."}`. Também há alias `POST /api/v1/license/validate`.
+
+**Atenção:** isso habilita a validação da licença, não a distribuição do payload do aplicativo Astryx.

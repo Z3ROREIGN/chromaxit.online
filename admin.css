@@ -1,35 +1,21 @@
-.admin{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:start;gap:24px;max-width:1180px;margin:auto;padding:24px 20px;min-height:70vh}
-.admin main{padding:0;min-width:0}
-.admin h2{margin:0 0 8px;font-size:28px}
-#menu{display:flex;flex-direction:column;gap:8px;position:sticky;top:92px}
-#menu button,.act{display:inline-block;min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:600 13px 'Exo 2',system-ui,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
-#menu button.active{background:var(--gold);border-color:var(--gold);color:var(--panel2)}
-#menu button:hover:not(.active),.act:hover{border-color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
-.card{padding:18px}
-.card b{display:block;font-size:26px;color:var(--gold)}
-.key{margin-bottom:14px}
-.key h3{margin:6px 0;font-size:20px}
-.key>b{font-size:20px}
-.key code{display:block;margin:10px 0;padding:10px;border-radius:10px;background:var(--bg);word-break:break-all}
-.meter{height:8px;margin:8px 0;overflow:hidden;border-radius:9px;background:#ffffff1c}
-.meter i{display:block;height:100%;background:var(--gold)}
-.bars{display:flex;align-items:flex-end;gap:5px;height:160px}
-.bars div{flex:1;min-height:4px;border-radius:6px 6px 0 0;background:var(--gold)}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#2b1200ee}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:11px 12px;border-bottom:1px solid #ffffff12;text-align:left;white-space:nowrap}
-th{color:var(--muted);font-size:12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.bar input,.bar select{min-width:180px;min-height:42px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:#fff;font-size:16px}
-.paid,.active-s{color:#52d68a}.pending{color:var(--gold)}.failed,.revoked,.expired{color:#ff7b7b}
-@media(max-width:760px){
- .admin{grid-template-columns:minmax(0,1fr);gap:16px;padding:14px}
- #menu{position:static;flex-direction:row;overflow-x:auto;padding-bottom:4px}
- #menu button,#menu .act{flex:none;white-space:nowrap}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card{padding:14px;min-width:0}
- .card b{font-size:21px}
- .bar>*{flex:1 1 100%}
-}
-.admin main{margin:0;width:100%}
+.admin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;max-width:1300px;margin:auto;padding:24px}
+#menu{display:flex;flex-direction:column;gap:6px;align-self:start}
+#menu button,.act{background:#1b1b22;color:#ddd;border:1px solid #ffffff18;border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left;font:600 13px Inter,sans-serif}
+#menu button.active,#menu button:hover,.act:hover{border-color:#f5c34a;color:#f5c34a}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:16px 0}
+.card{background:#15151b;border:1px solid #ffffff14;border-radius:16px;padding:18px}
+.card b{display:block;font:700 26px 'Space Grotesk',sans-serif;color:#f5c34a}
+.bars{display:flex;align-items:flex-end;gap:6px;height:180px}
+.bars div{flex:1;background:#f5c34a;border-radius:6px 6px 0 0;min-height:4px}
+.bars+p{margin-top:8px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+th,td{padding:11px 10px;border-bottom:1px solid #ffffff12;text-align:left;white-space:nowrap}
+th{color:#999;font-size:11px;text-transform:uppercase}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bar input,.bar select,.bar textarea{background:#101014;color:#fff;border:1px solid #ffffff22;border-radius:10px;padding:10px 12px;min-width:200px}
+.paid,.active-s{color:#52d68a}.pending{color:#f5c34a}.failed,.revoked,.expired{color:#ff6b6b}
+@media(max-width:760px){.admin{grid-template-columns:1fr;padding:14px}#menu{flex-direction:row;overflow-x:auto}#menu button{white-space:nowrap}}
+.key{margin-bottom:14px}.key code{display:block;margin:10px 0;word-break:break-all;color:#ddd}
+.meter{height:8px;background:#ffffff14;border-radius:9px;margin:8px 0;overflow:hidden}.meter i{display:block;height:100%;background:#f5c34a}
+#menu a.act{text-decoration:none}
