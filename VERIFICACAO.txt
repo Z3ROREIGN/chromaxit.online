@@ -1,4 +1,6 @@
-Verificação sintática index.js: OK (node --check).
-Chave ASATYS: exceção explícita adicionada à validação local de comprimento; o botão passa a encaminhá-la ao worker.
-Smali: método HTTP inserido em LicenseActivity e chamado em runLicensedFlow; não foi montado por smali/apktool nesta sessão.
-Projeto Android completo ausente: não há AndroidManifest.xml, apktool.yml ou res/ neste ZIP original.
+Verificações automáticas desta entrega:
+- index.js: sintaxe Node verificada com `node --check`.
+- Referências Smali ao AstryxLoader: renomeadas para ChromaXitLoader, preservando helpers ainda referenciados.
+- runLicensedFlow: validação Chroma Xit é o único gate antes de abrir o jogo.
+- onCreate: não restaura sessão antiga do Astryx.
+- Compilação APK: NÃO verificada; faltam AndroidManifest.xml, apktool.yml, res/ e bibliotecas nativas no ZIP.

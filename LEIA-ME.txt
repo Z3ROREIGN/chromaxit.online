@@ -1,21 +1,12 @@
-# Chroma Xit — fontes atualizadas
+# Chroma Xit — integração de licença Android
 
-## Estrutura
-Os arquivos do website/API estão diretamente na raiz deste projeto (index.html, index.js, core.js, package.json, vercel.json etc.).
-As fontes Android descompiladas estão em `smali/`. Não há pasta `java/` nem arquivo `.java`.
+- A tela de ativação valida a chave exclusivamente em `POST https://chromaxit.online/api/license/validate`.
+- O fluxo legado de sessão/entitlement do Astryx foi removido do caminho de ativação e restauração automática; a validação remota Chroma Xit é o único gate de licença.
+- Após resposta JSON `valid: true`, o app tenta abrir `com.supercell.brawlstars.GameApp` diretamente.
+- O helper nativo foi renomeado para `ChromaXitLoader.smali` e as referências Smali foram atualizadas; ele permanece para compatibilidade com os helpers nativos ainda referenciados pelo código-base.
 
-## Integração do botão
-`LicenseActivity.smali` contém o método `validateChromaLicense(String): boolean`, que envia a chave e o Android ID para:
-`POST https://chromaxit.online/api/license/validate`
+## Importante para compilação
+Este ZIP contém fontes Smali e arquivos do site/API, não um projeto APKTool completo. Não inclui `AndroidManifest.xml`, `apktool.yml`, `res/` nem os binários nativos do aplicativo. Portanto não é possível afirmar que o APK compila ou que o jogo abre neste pacote isolado. O Manifest do projeto original precisa manter a permissão `android.permission.INTERNET` e declarar a Activity de licença correta.
 
-O método é chamado dentro de `runLicensedFlow`, no fluxo acionado pelo botão de ativação. A resposta `valid:true` é necessária antes de continuar o fluxo antigo.
-
-## Chave universal
-O backend aceita `Asatys` (sem diferenciar maiúsculas/minúsculas), sem vínculo de HWID. Pode ser configurada por `CHROMAXIT_UNIVERSAL_KEY`. Chaves individuais mantêm o vínculo de dispositivo e as regras normais.
-
-## Limites que não devem ser confundidos com teste concluído
-Este ZIP não contém `AndroidManifest.xml`, `apktool.yml` nem `res/`; portanto não é um projeto APKTool completo e não é possível compilar/instalar um APK a partir deste ZIP isoladamente. Confirme que o Manifest do projeto Android possui `android.permission.INTERNET`.
-A validação Chroma Xit é executada, mas, após ela, o código preserva o fluxo legado de sessão/entitlement/payload do Astryx. A API deste website não fornece os tokens e o payload desse protocolo legado. Assim, a chave pode ser aceita pela API sem que isso, por si só, prove que o payload do aplicativo será carregado.
-
-## Deploy do site
-Publique os arquivos da raiz deste ZIP como raiz do projeto Vercel. Configure as variáveis existentes do projeto e, opcionalmente, `CHROMAXIT_UNIVERSAL_KEY=Asatys`.
+## Site/API
+Os arquivos do site ficam na raiz. Publique a raiz do projeto no Vercel e configure as variáveis de ambiente descritas no README.
