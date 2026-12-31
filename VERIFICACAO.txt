@@ -1,0 +1,4 @@
+Verificação sintática index.js: OK (node --check).
+Chave ASATYS: exceção explícita adicionada à validação local de comprimento; o botão passa a encaminhá-la ao worker.
+Smali: método HTTP inserido em LicenseActivity e chamado em runLicensedFlow; não foi montado por smali/apktool nesta sessão.
+Projeto Android completo ausente: não há AndroidManifest.xml, apktool.yml ou res/ neste ZIP original.

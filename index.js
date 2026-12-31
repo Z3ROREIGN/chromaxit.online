@@ -39,6 +39,9 @@ export default async function handler(req,res){
  if(req.method==='POST'&&(p==='license/validate'||p==='v1/license/validate')){const b=await parse(req);const key=String(b.key??b.licenseKey??'').trim(),hwid=String(b.hwid??b.deviceId??'').trim().slice(0,128);
   if(!key||!hwid)return json(res,400,{valid:false,error:'Envie key e hwid (ou licenseKey e deviceId).'});
   if(key.length>256)return json(res,400,{valid:false,error:'Chave inválida.'});
+  // Chave compartilhada configurável no servidor; compara sem diferenciar maiúsculas/minúsculas.
+  const universalKey=String(process.env.CHROMAXIT_UNIVERSAL_KEY||'Asatys').trim();
+  if(universalKey && key.toUpperCase()===universalKey.toUpperCase())return json(res,200,{valid:true,product:'chromaxit',plan:'universal',expiresAt:null,secondsLeft:null,universal:true});
   const [l]=await sql`UPDATE licenses SET hwid=COALESCE(hwid,${hwid}) WHERE license_key=${key} AND status='active' AND (expires_at IS NULL OR expires_at>NOW()) RETURNING product,plan,expires_at,hwid`;
   if(!l)return json(res,200,{valid:false,reason:'invalid_or_expired'});
   if(l.hwid!==hwid)return json(res,200,{valid:false,reason:'other_device'});
